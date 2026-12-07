@@ -2,13 +2,17 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 import GameCard from './GameCard';
 import { GAMES } from '@/lib/gameRegistry';
 
 export default function GameHub() {
   const t = useTranslations();
   const router = useRouter();
+  const pathname = usePathname();
+  
+  // Extract locale from pathname (format: /locale/... or just /... for default)
+  const locale = pathname.split('/')[1] || 'en';
 
   return (
     <div className="space-y-12">
@@ -26,7 +30,7 @@ export default function GameHub() {
             <GameCard
               key={game.id}
               game={game}
-              onPlay={() => router.push(`/games/${game.id}`)}
+              onPlay={() => router.push(`/${locale}/games/${game.id}`)}
             />
           ))}
         </div>

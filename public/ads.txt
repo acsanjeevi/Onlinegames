@@ -1,12 +1,12 @@
-# PlayVerse Gaming Hub - ads.txt
-
-# This file is required for Google AdSense certification
-# Replace example values with your actual AdSense information
-
-# Google AdSense
-google.com, pub-xxxxxxxxxxxxxxxx, DIRECT, f08c47fec0942fa0
-
-# Additional authorized sellers can be added here
-# Format: domain, publisher_id, relationship_type, certification_id
-
+# PlayVerse India - ads.txt
+#
+# !!! ACTION REQUIRED !!!
+# Replace pub-XXXXXXXXXXXXXXXX below with YOUR real AdSense publisher ID
+# (AdSense > Account > Settings > Account information; it looks like pub-1234567890123456).
+# Do NOT keep the placeholder: AdSense will not authorise the site with it.
+#
+# ads.txt must be served from the ROOT of the domain AdSense verifies.
+# If you apply with the root domain (sanjeeviaandi.in), put a copy of this file there too.
 # Reference: https://support.google.com/adsense/answer/7532444
+
+google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

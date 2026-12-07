@@ -4,6 +4,8 @@
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import BrainQuest from '@/components/games/BrainQuest';
+import AdSlot from '@/components/AdSlot';
+import HowToPlay from '@/components/HowToPlay';
 
 export default function BrainQuestPage() {
   const t = useTranslations();
@@ -18,7 +20,10 @@ export default function BrainQuestPage() {
         >
           ← {t('back')}
         </button>
+        <AdSlot slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_GAME_TOP} />
         <BrainQuest />
+        <AdSlot slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_GAME_BOTTOM} />
+        <HowToPlay game="brain-quest" />
       </div>
     </div>
   );

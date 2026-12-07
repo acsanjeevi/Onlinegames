@@ -4,6 +4,8 @@
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import MemoryMasters from '@/components/games/MemoryMasters';
+import AdSlot from '@/components/AdSlot';
+import HowToPlay from '@/components/HowToPlay';
 
 export default function MemoryMastersPage() {
   const t = useTranslations();
@@ -18,7 +20,10 @@ export default function MemoryMastersPage() {
         >
           ← {t('back')}
         </button>
+        <AdSlot slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_GAME_TOP} />
         <MemoryMasters />
+        <AdSlot slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_GAME_BOTTOM} />
+        <HowToPlay game="memory-masters" />
       </div>
     </div>
   );

@@ -65,6 +65,30 @@ export default function PrivacyPage() {
               <p className="text-gray-600 text-sm italic">{t('privacy_cookies_learn_more')}</p>
             </section>
 
+            <section className="bg-yellow-50 p-6 rounded-lg border-l-4 border-yellow-600">
+              <h2 className="text-2xl font-bold text-gray-800 mb-4">{t('privacy_adsense_title')}</h2>
+              <p className="text-gray-600 leading-relaxed mb-4">{t('privacy_adsense_p1')}</p>
+              <p className="text-gray-600 leading-relaxed mb-4">{t('privacy_adsense_p2')}</p>
+              <h3 className="text-lg font-semibold text-gray-800 mb-2">{t('privacy_adsense_optout_title')}</h3>
+              <ul className="list-disc list-inside space-y-2 text-blue-700 underline-offset-2">
+                <li>
+                  <a className="hover:underline" href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">
+                    {t('privacy_adsense_link_settings')}
+                  </a>
+                </li>
+                <li>
+                  <a className="hover:underline" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">
+                    {t('privacy_adsense_link_policy')}
+                  </a>
+                </li>
+                <li>
+                  <a className="hover:underline" href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">
+                    {t('privacy_adsense_link_aboutads')}
+                  </a>
+                </li>
+              </ul>
+            </section>
+
             <section>
               <h2 className="text-2xl font-bold text-gray-800 mb-4">{t('privacy_third_party_title')}</h2>
               <p className="text-gray-600 leading-relaxed mb-4">{t('privacy_third_party_description')}</p>

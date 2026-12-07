@@ -4,6 +4,8 @@
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import WordWarriors from '@/components/games/WordWarriors';
+import AdSlot from '@/components/AdSlot';
+import HowToPlay from '@/components/HowToPlay';
 
 export default function WordWarriorsPage() {
   const t = useTranslations();
@@ -18,7 +20,10 @@ export default function WordWarriorsPage() {
         >
           ← {t('back')}
         </button>
+        <AdSlot slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_GAME_TOP} />
         <WordWarriors />
+        <AdSlot slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_GAME_BOTTOM} />
+        <HowToPlay game="word-warriors" />
       </div>
     </div>
   );

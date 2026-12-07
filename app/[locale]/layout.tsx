@@ -4,8 +4,19 @@ import { notFound } from 'next/navigation';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages } from 'next-intl/server';
 import '../globals.css';
+import { buildMetadata } from '@/lib/metadata';
 
 const locales = ['en', 'ta', 'hi', 'ml', 'te', 'kn'];
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  if (!locales.includes(locale)) return {};
+  const messages = (await import(`../../messages/${locale}.json`)).default;
+  return {
+    ...(await buildMetadata(locale, 'app_title', 'hub_description')),
+    title: { default: `PlayVerse India - ${messages.app_subtitle}`, template: '%s | PlayVerse India' },
+  };
+}
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));

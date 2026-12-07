@@ -1,16 +1,31 @@
 import { ReactNode } from 'react';
+import type { Metadata } from 'next';
+import { ADSENSE_CLIENT_ID, SITE_URL } from '@/lib/site';
 
-export default function RootLayout({
-  children,
-}: {
-  children: ReactNode;
-}) {
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: 'PlayVerse India - Free Multilingual Online Games',
+    template: '%s | PlayVerse India',
+  },
+  description:
+    'Play free quiz, puzzle, memory and word games in English, Tamil, Hindi, Malayalam, Telugu and Kannada.',
+  openGraph: { siteName: 'PlayVerse India', type: 'website' },
+};
+
+export const viewport = { width: 'device-width', initialScale: 1 };
+
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html>
+    <html lang="en">
       <head>
-        <title>PlayVerse India - Premium Multilingual Gaming Platform</title>
-        <meta name="description" content="Explore engaging games in your favorite language" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        {ADSENSE_CLIENT_ID && (
+          <script
+            async
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(ADSENSE_CLIENT_ID)}`}
+            crossOrigin="anonymous"
+          />
+        )}
       </head>
       <body>{children}</body>
     </html>

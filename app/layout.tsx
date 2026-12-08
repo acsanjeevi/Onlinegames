@@ -19,6 +19,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
+        <meta name="google-adsense-account" content="ca-pub-4954360550114394" />
         {ADSENSE_CLIENT_ID && (
           <script
             async

@@ -9,4 +9,4 @@
 # If you apply with the root domain (sanjeeviaandi.in), put a copy of this file there too.
 # Reference: https://support.google.com/adsense/answer/7532444
 
-google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+google.com, pub-4954360550114394, DIRECT, f08c47fec0942fa0

@@ -18,7 +18,6 @@ const nextConfig: NextConfig = {
   // Compression and optimization
   compress: true,
   generateEtags: true,
-  swcMinify: true,
 
   // Headers for performance
   async headers() {

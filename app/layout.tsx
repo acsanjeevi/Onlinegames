@@ -14,6 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://games.sanjeeviaandi.in"),
   title: "VortexGames - Get Pulled Into the Game",
   description: "12 Addictive Games, 6 Languages, Infinite Entertainment. Play free games on VortexGames - the ultimate multilingual gaming hub.",
   keywords: "games, free games, online games, brain games, puzzle games, trivia, gaming hub",

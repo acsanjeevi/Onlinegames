@@ -1,0 +1,146 @@
+import type { Config } from "tailwindcss";
+
+const config: Config = {
+  darkMode: ["class", ".dark"],
+  content: [
+    "./app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/**/*.{js,ts,jsx,tsx,mdx}",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        // VortexGames Deep Purple to Electric Blue Palette
+        primary: {
+          50: "#faf5ff",
+          100: "#f4ebff",
+          200: "#e9d5ff",
+          300: "#d8b4ff",
+          400: "#c084fc",
+          500: "#a855f7",
+          600: "#9333ea",
+          700: "#7c3aed",
+          800: "#6b21b6",
+          900: "#5b21b6",
+        },
+        secondary: {
+          50: "#f0f9ff",
+          100: "#e0f2fe",
+          200: "#bae6fd",
+          300: "#7dd3fc",
+          400: "#38bdf8",
+          500: "#00d4ff",
+          600: "#00a8cc",
+          700: "#0077b6",
+          800: "#005885",
+          900: "#003d5c",
+        },
+        accent: {
+          50: "#fdf2f8",
+          100: "#fce7f3",
+          200: "#fbcfe8",
+          300: "#f8a4d3",
+          400: "#f472b6",
+          500: "#ff006e",
+          600: "#ec0070",
+          700: "#d6007d",
+          800: "#b90063",
+          900: "#a00049",
+        },
+        success: {
+          50: "#f0fdf4",
+          100: "#dcfce7",
+          200: "#bbf7d0",
+          300: "#86efac",
+          400: "#4ade80",
+          500: "#22c55e",
+          600: "#16a34a",
+          700: "#15803d",
+          800: "#166534",
+          900: "#145231",
+        },
+        warning: {
+          50: "#fffbeb",
+          100: "#fef3c7",
+          200: "#fde68a",
+          300: "#fcd34d",
+          400: "#fbbf24",
+          500: "#f59e0b",
+          600: "#d97706",
+          700: "#b45309",
+          800: "#92400e",
+          900: "#78350f",
+        },
+        danger: {
+          50: "#fef2f2",
+          100: "#fee2e2",
+          200: "#fecaca",
+          300: "#fca5a5",
+          400: "#f87171",
+          500: "#ef4444",
+          600: "#dc2626",
+          700: "#b91c1c",
+          800: "#991b1b",
+          900: "#7f1d1d",
+        },
+      },
+      backgroundImage: {
+        "gradient-primary": "linear-gradient(135deg, #7c3aed 0%, #2d1b69 100%)",
+        "gradient-secondary": "linear-gradient(135deg, #00d4ff 0%, #0077b6 100%)",
+        "gradient-accent": "linear-gradient(135deg, #ff006e 0%, #f472b6 100%)",
+        "gradient-dark": "linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%)",
+        "gradient-vortex": "conic-gradient(from 0deg, #7c3aed, #00d4ff, #ff006e, #7c3aed)",
+      },
+      animation: {
+        "fade-in": "fadeIn 300ms ease-out",
+        "slide-up": "slideUp 400ms ease-out",
+        "scale-in": "scaleIn 350ms ease-out",
+        "bounce-soft": "bounceSoft 600ms cubic-bezier(0.68, -0.55, 0.265, 1.55)",
+        pulse: "pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+        shimmer: "shimmer 2s infinite",
+        "spin-vortex": "spinVortex 3s linear infinite",
+        "swirl": "swirl 4s ease-in-out infinite",
+      },
+      keyframes: {
+        fadeIn: {
+          "0%": { opacity: "0" },
+          "100%": { opacity: "1" },
+        },
+        slideUp: {
+          "0%": { transform: "translateY(20px)", opacity: "0" },
+          "100%": { transform: "translateY(0)", opacity: "1" },
+        },
+        scaleIn: {
+          "0%": { transform: "scale(0.95)", opacity: "0" },
+          "100%": { transform: "scale(1)", opacity: "1" },
+        },
+        bounceSoft: {
+          "0%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-10px)" },
+          "100%": { transform: "translateY(0)" },
+        },
+        shimmer: {
+          "0%": { backgroundPosition: "-1000px 0" },
+          "100%": { backgroundPosition: "1000px 0" },
+        },
+        spinVortex: {
+          "0%": { transform: "rotate(0deg) scale(1)" },
+          "50%": { transform: "rotate(180deg) scale(1.05)" },
+          "100%": { transform: "rotate(360deg) scale(1)" },
+        },
+        swirl: {
+          "0%": { transform: "rotate(0deg)" },
+          "100%": { transform: "rotate(360deg)" },
+        },
+      },
+      transitionDuration: {
+        fast: "150ms",
+        normal: "300ms",
+        slow: "500ms",
+      },
+    },
+  },
+  plugins: [],
+};
+
+export default config;

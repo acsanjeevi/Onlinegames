@@ -8,7 +8,7 @@
   publish = ".next"
   
   # Build environment variables
-  environment = { NODE_VERSION = "18.17.0" }
+  environment = { NODE_VERSION = "20" }
 
 # Redirect trailing slashes
 [[redirects]]
@@ -68,19 +68,19 @@
 [context.production]
   command = "npm run build"
   publish = ".next"
-  environment = { NODE_VERSION = "18.17.0" }
+  environment = { NODE_VERSION = "20" }
 
 # Preview context
 [context.deploy-preview]
   command = "npm run build"
   publish = ".next"
-  environment = { NODE_VERSION = "18.17.0" }
+  environment = { NODE_VERSION = "20" }
 
 # Branch deploy context
 [context.branch-deploy]
   command = "npm run build"
   publish = ".next"
-  environment = { NODE_VERSION = "18.17.0" }
+  environment = { NODE_VERSION = "20" }
 
 # Functions configuration
 [functions]

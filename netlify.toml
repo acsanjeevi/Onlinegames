@@ -10,11 +10,11 @@
   # Build environment variables
   environment = { NODE_VERSION = "20" }
 
-# Redirect trailing slashes
-[[redirects]]
-  from = "/:path/"
-  to = "/:path"
-  status = 301
+# Redirect trailing slashes (disabled - causes loop with next-intl)
+# [[redirects]]
+#   from = "/:path/"
+#   to = "/:path"
+#   status = 301
 
 # Cache headers for static assets
 [[headers]]

@@ -8,7 +8,8 @@ export default createMiddleware({
 
 export const config = {
   matcher: [
-    // Match all requests except static files and Next.js internals
-    "/((?!_next|_vercel|.*\\.[\\w]+$).*)",
+    "/",
+    "/(ta|hi|kn|ml|te|en)/:path*",
+    "/((?!_next|_vercel|.*\\..*).*)",
   ],
 };

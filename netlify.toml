@@ -74,3 +74,7 @@
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
+
+# Netlify Next.js Plugin - Required for middleware routing
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

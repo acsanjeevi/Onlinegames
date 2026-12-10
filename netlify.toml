@@ -4,8 +4,9 @@
 [build]
   # Build command
   command = "npm run build"
-  # Publish directory
-  publish = ".next"
+  # NOTE: DO NOT SET publish directory when using Next.js Runtime
+  # The @netlify/plugin-nextjs handles all routing and publishing
+  # Setting publish=".next" forces static file serving, breaking middleware
   
   # Build environment variables
   environment = { NODE_VERSION = "20" }
@@ -55,20 +56,20 @@
 # Post-deploy context
 [context.production]
   command = "npm run build"
-  publish = ".next"
   environment = { NODE_VERSION = "20" }
+  # DO NOT SET publish - let @netlify/plugin-nextjs handle it
 
 # Preview context
 [context.deploy-preview]
   command = "npm run build"
-  publish = ".next"
   environment = { NODE_VERSION = "20" }
+  # DO NOT SET publish - let @netlify/plugin-nextjs handle it
 
 # Branch deploy context
 [context.branch-deploy]
   command = "npm run build"
-  publish = ".next"
   environment = { NODE_VERSION = "20" }
+  # DO NOT SET publish - let @netlify/plugin-nextjs handle it
 
 # Functions configuration
 [functions]

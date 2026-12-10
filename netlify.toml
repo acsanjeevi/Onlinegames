@@ -4,12 +4,11 @@
 [build]
   # Build command
   command = "npm run build"
-  # NOTE: DO NOT SET publish directory when using Next.js Runtime
-  # The @netlify/plugin-nextjs handles all routing and publishing
-  # Setting publish=".next" forces static file serving, breaking middleware
+  # Publish the Next.js build output
+  publish = ".next"
   
   # Build environment variables
-  environment = { NODE_VERSION = "20" }
+  environment = { NODE_VERSION = "20", NODE_ENV = "production" }
 
 # Redirect trailing slashes (disabled - causes loop with next-intl)
 # [[redirects]]
@@ -56,33 +55,27 @@
 # Post-deploy context
 [context.production]
   command = "npm run build"
+  publish = ".next"
   environment = { NODE_VERSION = "20" }
-  # DO NOT SET publish - let @netlify/plugin-nextjs handle it
 
 # Preview context
 [context.deploy-preview]
   command = "npm run build"
+  publish = ".next"
   environment = { NODE_VERSION = "20" }
-  # DO NOT SET publish - let @netlify/plugin-nextjs handle it
 
 # Branch deploy context
 [context.branch-deploy]
   command = "npm run build"
+  publish = ".next"
   environment = { NODE_VERSION = "20" }
-  # DO NOT SET publish - let @netlify/plugin-nextjs handle it
 
-# Functions configuration
+# Functions configuration  
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
-  # Node.js runtime v20 for serverless functions
   nodejs_version = "20"
 
 # Netlify Next.js Plugin - Required for middleware routing
 [[plugins]]
   package = "@netlify/plugin-nextjs"
-  [plugins.inputs]
-    # Explicitly enable middleware handling
-    # The plugin auto-detects .next folder structure
-    skip_caching = false
-    cache_dir = ".netlify/cache"

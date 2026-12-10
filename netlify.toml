@@ -74,7 +74,14 @@
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
+  # Node.js runtime v20 for serverless functions
+  nodejs_version = "20"
 
 # Netlify Next.js Plugin - Required for middleware routing
 [[plugins]]
   package = "@netlify/plugin-nextjs"
+  [plugins.inputs]
+    # Explicitly enable middleware handling
+    # The plugin auto-detects .next folder structure
+    skip_caching = false
+    cache_dir = ".netlify/cache"

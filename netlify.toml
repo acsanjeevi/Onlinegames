@@ -1,0 +1,88 @@
+# Netlify Configuration for VortexGames
+# https://docs.netlify.com/configure-builds/file-based-configuration/
+
+[build]
+  # Build command
+  command = "npm run build"
+  # Publish directory
+  publish = ".next"
+  
+  # Build environment variables
+  environment = { NODE_VERSION = "18.17.0" }
+
+# Redirect trailing slashes
+[[redirects]]
+  from = "/:path/"
+  to = "/:path"
+  status = 301
+
+# Cache headers for static assets
+[[headers]]
+  for = "/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+    X-Content-Type-Options = "nosniff"
+
+# Cache headers for images
+[[headers]]
+  for = "/_next/image*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Cache headers for fonts
+[[headers]]
+  for = "/*.{woff,woff2,ttf,otf}"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Security headers for all pages
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    X-XSS-Protection = "1; mode=block"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+    # Content-Security-Policy would go here but needs to be customized
+    # Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
+
+# Rewrite for Next.js dynamic routes
+[[rewrites]]
+  from = "/*"
+  to = "/:splat"
+  status = 200
+
+# Custom error page
+[[redirects]]
+  from = "/*"
+  to = "/404"
+  status = 404
+
+# Environment variables (set in Netlify dashboard)
+# NEXT_PUBLIC_GOOGLE_ADSENSE_ID=ca-pub-xxxxxxxxxxxxxxxx
+# NEXT_PUBLIC_SITE_NAME=VortexGames
+# NEXT_PUBLIC_SITE_URL=https://games.sanjeeviaandi.in
+
+# Post-deploy context
+[context.production]
+  command = "npm run build"
+  publish = ".next"
+  environment = { NODE_VERSION = "18.17.0" }
+
+# Preview context
+[context.deploy-preview]
+  command = "npm run build"
+  publish = ".next"
+  environment = { NODE_VERSION = "18.17.0" }
+
+# Branch deploy context
+[context.branch-deploy]
+  command = "npm run build"
+  publish = ".next"
+  environment = { NODE_VERSION = "18.17.0" }
+
+# Functions configuration
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"

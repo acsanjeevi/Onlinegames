@@ -8,8 +8,8 @@ export default createMiddleware({
 
 export const config = {
   matcher: [
+    // Match root and locale-prefixed routes
     "/",
-    "/(ta|hi|kn|ml|te|en)/:path*",
-    "/((?!_next|_vercel|.*\\..*).*)",
+    "/(en|ta|hi|kn|ml|te)/:path*",
   ],
 };

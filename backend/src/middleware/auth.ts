@@ -46,3 +46,6 @@ export const optionalAuthMiddleware = (req: AuthenticatedRequest, res: Response,
 
   next();
 };
+
+// Alias for consistency
+export const authenticateToken = authMiddleware;

@@ -1,7 +1,5 @@
 import { ReactNode } from "react";
 import { notFound } from "next/navigation";
-import { NextIntlClientProvider } from "next-intl";
-import { useMessages } from "next-intl";
 
 const locales = ["en", "ta", "hi", "kn", "ml", "te"];
 
@@ -20,13 +18,9 @@ export default function LocaleLayout({
     notFound();
   }
 
-  const messages = useMessages();
-
   return (
-    <NextIntlClientProvider messages={messages} locale={locale}>
-      <div className="flex flex-col min-h-screen">
-        {children}
-      </div>
-    </NextIntlClientProvider>
+    <div className="flex flex-col min-h-screen">
+      {children}
+    </div>
   );
 }

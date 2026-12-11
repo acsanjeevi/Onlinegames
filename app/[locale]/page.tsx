@@ -1,9 +1,17 @@
 "use client";
 
-import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 import { Gift, Gamepad2, Trophy, Zap } from "lucide-react";
 import Navigation from "@/components/Navigation";
+import { useParams } from "next/navigation";
+import en from "@/messages/en.json";
+import ta from "@/messages/ta.json";
+import hi from "@/messages/hi.json";
+import kn from "@/messages/kn.json";
+import ml from "@/messages/ml.json";
+import te from "@/messages/te.json";
+
+const messages: Record<string, any> = { en, ta, hi, kn, ml, te };
 
 const container = {
   hidden: { opacity: 0 },
@@ -25,12 +33,26 @@ const item = {
   },
 };
 
+function getMessage(locale: string, key: string): string {
+  const msg = messages[locale] || messages.en;
+  const keys = key.split(".");
+  let value = msg;
+  
+  for (const k of keys) {
+    value = value[k];
+    if (!value) return key;
+  }
+  
+  return value;
+}
+
 export default function Home() {
-  const t = useTranslations();
+  const params = useParams();
+  const locale = (params?.locale as string) || "en";
 
   return (
     <>
-      <Navigation />
+      <Navigation locale={locale} />
       <main className="flex-1 w-full">
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-primary">
@@ -57,25 +79,22 @@ export default function Home() {
         >
           <motion.div variants={item} className="mb-6">
             <h1 className="text-5xl sm:text-6xl md:text-7xl font-bold mb-4 tracking-tight">
-              {t("home.title")}
+              {getMessage(locale, "home.title")}
             </h1>
           </motion.div>
 
           <motion.div variants={item} className="mb-6">
             <p className="text-xl sm:text-2xl md:text-3xl font-semibold text-secondary-200 mb-4">
-              {t("home.subtitle")}
-            </p>
-            <p className="text-lg sm:text-xl text-white/80">
-              {t("home.tagline")}
+              {getMessage(locale, "home.subtitle")}
             </p>
           </motion.div>
 
           <motion.div variants={item} className="flex flex-col sm:flex-row gap-4 justify-center mt-10">
             <button className="btn-primary px-8 py-4 text-lg font-bold">
-              {t("home.cta")}
+              {getMessage(locale, "home.cta")}
             </button>
             <button className="btn-secondary px-8 py-4 text-lg font-bold bg-white/10 hover:bg-white/20">
-              {t("common.leaderboard")}
+              {getMessage(locale, "common.leaderboard")}
             </button>
           </motion.div>
         </motion.div>
@@ -90,24 +109,24 @@ export default function Home() {
             transition={{ duration: 0.8 }}
             className="text-4xl font-bold text-center mb-16 gradient-text"
           >
-            {t("home.stats")}
+            {getMessage(locale, "home.featured")}
           </motion.h2>
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             {[
               {
                 icon: Gamepad2,
-                label: t("home.totalPlayed"),
+                label: "12 Games",
                 value: "12+",
               },
               {
                 icon: Trophy,
-                label: t("home.achievements"),
+                label: "1000+ Achievements",
                 value: "1000+",
               },
               {
                 icon: Zap,
-                label: t("home.activeToday"),
+                label: "Live Players",
                 value: "Live",
               },
               {
@@ -147,7 +166,7 @@ export default function Home() {
             Start playing now and discover 12 amazing games in your language
           </p>
           <button className="bg-white text-primary-600 hover:bg-secondary-100 px-10 py-4 rounded-lg font-bold text-lg transition-all hover:scale-105">
-            {t("home.cta")}
+            Get Started
           </button>
         </div>
       </section>

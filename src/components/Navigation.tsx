@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { useTranslations } from "next-intl";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { Menu, X, Moon, Sun, Gamepad2 } from "lucide-react";
@@ -17,13 +16,13 @@ const localeNames: Record<string, string> = {
   te: "తెలుగు",
 };
 
-export default function Navigation() {
+export default function Navigation({ locale = "en" }: { locale?: string }) {
   const [isOpen, setIsOpen] = useState(false);
   const [isDark, setIsDark] = useState(false);
-  const t = useTranslations();
   const pathname = usePathname();
 
-  const currentLocale = pathname.split("/")[1] || "en";
+  const currentLocale = locale || pathname.split("/")[1] || "en";
+  const navItems = ["games", "leaderboard", "settings"];
 
   const toggleTheme = () => {
     setIsDark(!isDark);
@@ -40,9 +39,9 @@ export default function Navigation() {
   };
 
   const menuItems = [
-    { label: t("common.home"), href: `/${currentLocale}` },
-    { label: t("common.games"), href: `/${currentLocale}/games` },
-    { label: t("common.leaderboard"), href: `/${currentLocale}/leaderboard` },
+    { label: "Home", href: `/${currentLocale}` },
+    { label: "Games", href: `/${currentLocale}/games` },
+    { label: "Leaderboard", href: `/${currentLocale}/leaderboard` },
   ];
 
   return (

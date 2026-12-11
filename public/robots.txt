@@ -1,0 +1,38 @@
+# VortexGames robots.txt
+# Created: December 2024
+# Purpose: Guide search engine crawlers
+
+# Allow all crawlers
+User-agent: *
+Allow: /
+
+# Disallow admin and private routes
+Disallow: /admin/
+Disallow: /api/private/
+Disallow: /settings/admin/
+Disallow: /*.json$
+Disallow: /*.xml$
+
+# Specific rules for common crawlers
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 0
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 0
+
+User-agent: Slurp
+Allow: /
+Crawl-delay: 0
+
+User-agent: DuckDuckBot
+Allow: /
+Crawl-delay: 0
+
+User-agent: Baiduspider
+Allow: /
+Crawl-delay: 0
+
+# Sitemap location
+Sitemap: https://games.sanjeeviaandi.in/sitemap.xml

@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
+import { useParams } from "next/navigation";
 import {
   Brain,
   Lightbulb,
@@ -58,10 +59,12 @@ const item = {
 
 export default function GamesPage() {
   const t = useTranslations();
+  const params = useParams();
+  const locale = (params?.locale as string) || "en";
 
   return (
     <>
-      <Navigation />
+      <Navigation locale={locale} />
       <main className="flex-1 min-h-screen bg-white dark:bg-[#0f172a]">
         {/* Page Header */}
         <section className="py-12 bg-gradient-primary text-white px-6">
@@ -102,7 +105,7 @@ export default function GamesPage() {
                       title={t(`games.${game.id}.title`)}
                       description={t(`games.${game.id}.description`)}
                       icon={<Icon className="w-16 h-16" />}
-                      locale="en"
+                      locale={locale}
                       difficulty={game.difficulty}
                       players={Math.floor(Math.random() * 1000)}
                     />

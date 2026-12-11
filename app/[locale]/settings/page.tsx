@@ -2,10 +2,13 @@
 
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { useParams } from 'next/navigation';
 import { Moon, Sun, User, Bell, Shield } from 'lucide-react';
 import Navigation from '@/components/Navigation';
 
 export default function SettingsPage() {
+  const params = useParams();
+  const locale = (params?.locale as string) || "en";
   const [mounted, setMounted] = useState(false);
   const [isDark, setIsDark] = useState(false);
   const [playerName, setPlayerName] = useState('');
@@ -61,7 +64,7 @@ export default function SettingsPage() {
 
   return (
     <>
-      <Navigation />
+      <Navigation locale={locale} />
       <main className="flex-1 min-h-screen bg-white dark:bg-[#0f172a]">
         {/* Page Header */}
         <section className="py-12 bg-gradient-primary text-white px-6">

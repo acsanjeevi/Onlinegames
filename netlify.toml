@@ -4,16 +4,17 @@
 [build]
   # Build command
   command = "npm run build"
-  # DO NOT set publish - let the Next.js plugin handle it
+  # Publish the static export output
+  publish = "out"
   
   # Build environment variables
   environment = { NODE_VERSION = "20", NODE_ENV = "production" }
 
-# Redirect trailing slashes (disabled - causes loop with next-intl)
-# [[redirects]]
-#   from = "/:path/"
-#   to = "/:path"
-#   status = 301
+# Redirect trailing slashes
+[[redirects]]
+  from = "/:path/"
+  to = "/:path"
+  status = 301
 
 # Cache headers for static assets
 [[headers]]
@@ -43,8 +44,6 @@
     X-XSS-Protection = "1; mode=block"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "geolocation=(), microphone=(), camera=()"
-    # Content-Security-Policy would go here but needs to be customized
-    # Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
 
 # Environment variables (set in Netlify dashboard)
 # NEXT_PUBLIC_GOOGLE_ADSENSE_ID=ca-pub-xxxxxxxxxxxxxxxx
@@ -54,23 +53,22 @@
 # Post-deploy context
 [context.production]
   command = "npm run build"
-  # DO NOT set publish - let the Next.js plugin handle it
+  publish = "out"
+  environment = { NODE_VERSION = "20" }
 
 # Preview context
 [context.deploy-preview]
   command = "npm run build"
-  # DO NOT set publish - let the Next.js plugin handle it
+  publish = "out"
+  environment = { NODE_VERSION = "20" }
 
 # Branch deploy context
 [context.branch-deploy]
   command = "npm run build"
-  # DO NOT set publish - let the Next.js plugin handle it
+  publish = "out"
+  environment = { NODE_VERSION = "20" }
 
 # Functions configuration  
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
-
-# Netlify Next.js Plugin - Required for middleware routing
-[[plugins]]
-  package = "@netlify/plugin-nextjs"

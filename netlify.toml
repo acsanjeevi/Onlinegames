@@ -10,11 +10,27 @@
   # Build environment variables
   environment = { NODE_VERSION = "20", NODE_ENV = "production" }
 
-# Redirect trailing slashes
+# Rewrite routes to HTML files for static export
 [[redirects]]
-  from = "/:path/"
-  to = "/:path"
-  status = 301
+  from = "/:locale"
+  to = "/:locale.html"
+  status = 200
+
+[[redirects]]
+  from = "/:locale/:path"
+  to = "/:locale/:path.html"
+  status = 200
+
+[[redirects]]
+  from = "/:locale/:path/:route"
+  to = "/:locale/:path/:route.html"
+  status = 200
+
+# Fallback to 404.html for unmatched routes
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404
 
 # Cache headers for static assets
 [[headers]]

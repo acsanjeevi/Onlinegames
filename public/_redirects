@@ -1,1 +1,6 @@
 /  /en/  301
+
+# Rewrite routes to HTML files for static export
+/:locale  /:locale.html  200
+/:locale/*  /:locale/*.html  200
+/*  /404.html  404

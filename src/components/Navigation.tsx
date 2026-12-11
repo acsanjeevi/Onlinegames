@@ -22,7 +22,7 @@ export default function Navigation({ locale = "en" }: { locale?: string }) {
   const pathname = usePathname();
 
   const currentLocale = locale || pathname.split("/")[1] || "en";
-  const navItems = ["games", "leaderboard", "settings"];
+  const navItems = ["games", "leaderboard", "profile", "settings"];
 
   const toggleTheme = () => {
     setIsDark(!isDark);
@@ -42,6 +42,8 @@ export default function Navigation({ locale = "en" }: { locale?: string }) {
     { label: "Home", href: `/${currentLocale}` },
     { label: "Games", href: `/${currentLocale}/games` },
     { label: "Leaderboard", href: `/${currentLocale}/leaderboard` },
+    { label: "Profile", href: `/${currentLocale}/profile` },
+    { label: "Settings", href: `/${currentLocale}/settings` },
   ];
 
   return (

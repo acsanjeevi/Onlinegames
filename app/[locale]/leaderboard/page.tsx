@@ -1,13 +1,17 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { useParams } from 'next/navigation';
 import Navigation from '@/components/Navigation';
 import { LeaderboardDashboard } from '@/components/LeaderboardDashboard';
 
 export default function LeaderboardPage() {
+  const params = useParams();
+  const locale = (params?.locale as string) || "en";
+
   return (
     <>
-      <Navigation />
+      <Navigation locale={locale} />
       <main className="flex-1 min-h-screen bg-white dark:bg-[#0f172a]">
         {/* Page Header */}
         <section className="py-12 bg-gradient-primary text-white px-6">

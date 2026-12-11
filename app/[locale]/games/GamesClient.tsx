@@ -61,8 +61,7 @@ interface GamesClientProps {
 }
 
 export function GamesClient({ locale }: GamesClientProps) {
-  const gameTitle = getMessage(locale, "games" as any);
-  const gameDesc = "Explore our collection of 12 addictive games";
+  const getMsg = (key: string) => getMessage(locale, key);
 
   return (
     <>
@@ -76,7 +75,7 @@ export function GamesClient({ locale }: GamesClientProps) {
               animate={{ opacity: 1, y: 0 }}
               className="text-5xl md:text-6xl font-bold mb-4"
             >
-              {gameTitle}
+              {getMsg("common.play")}
             </motion.h1>
             <motion.p
               initial={{ opacity: 0, y: -10 }}
@@ -84,7 +83,7 @@ export function GamesClient({ locale }: GamesClientProps) {
               transition={{ delay: 0.1 }}
               className="text-xl text-white/90"
             >
-              {gameDesc}
+              Explore our collection of 12 addictive games
             </motion.p>
           </div>
         </section>
@@ -104,8 +103,8 @@ export function GamesClient({ locale }: GamesClientProps) {
                   <motion.div key={game.id} variants={item}>
                     <GameCard
                       id={game.id}
-                      title={t(`games.${game.id}.title`)}
-                      description={t(`games.${game.id}.description`)}
+                      title={getMsg(`games.${game.id.replace(/-/g, "")}`) || game.id}
+                      description={getMsg(`games.${game.id.replace(/-/g, "")}Desc`) || "Play now"}
                       icon={<Icon className="w-16 h-16" />}
                       locale={locale}
                       difficulty={game.difficulty}
@@ -122,13 +121,13 @@ export function GamesClient({ locale }: GamesClientProps) {
         <section className="py-20 bg-secondary-600 dark:bg-secondary-900 text-white px-6">
           <div className="max-w-4xl mx-auto text-center">
             <h2 className="text-4xl font-bold mb-6">
-              {t("games.ready")}
+              Ready to Play?
             </h2>
             <p className="text-lg mb-8 text-white/90">
-              {t("games.joinCommunity")}
+              Join thousands of players in the VortexGames community
             </p>
             <button className="bg-white text-secondary-600 hover:bg-secondary-100 px-10 py-4 rounded-lg font-bold text-lg transition-all hover:scale-105">
-              {t("games.playNow")}
+              {getMsg("common.play")}
             </button>
           </div>
         </section>

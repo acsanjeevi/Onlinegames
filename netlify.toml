@@ -4,8 +4,7 @@
 [build]
   # Build command
   command = "npm run build"
-  # Publish the Next.js build output
-  publish = ".next"
+  # DO NOT set publish - let the Next.js plugin handle it
   
   # Build environment variables
   environment = { NODE_VERSION = "20", NODE_ENV = "production" }
@@ -55,20 +54,17 @@
 # Post-deploy context
 [context.production]
   command = "npm run build"
-  publish = ".next"
-  environment = { NODE_VERSION = "20" }
+  # DO NOT set publish - let the Next.js plugin handle it
 
 # Preview context
 [context.deploy-preview]
   command = "npm run build"
-  publish = ".next"
-  environment = { NODE_VERSION = "20" }
+  # DO NOT set publish - let the Next.js plugin handle it
 
 # Branch deploy context
 [context.branch-deploy]
   command = "npm run build"
-  publish = ".next"
-  environment = { NODE_VERSION = "20" }
+  # DO NOT set publish - let the Next.js plugin handle it
 
 # Functions configuration  
 [functions]

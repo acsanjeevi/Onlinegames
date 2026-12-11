@@ -1,7 +1,5 @@
 import createMiddleware from "next-intl/middleware";
 
-export const runtime = "experimental-edge";
-
 export default createMiddleware({
   locales: ["en", "ta", "hi", "kn", "ml", "te"],
   defaultLocale: "en",

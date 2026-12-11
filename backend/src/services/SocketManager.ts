@@ -59,6 +59,28 @@ export class SocketManager {
         this.handleLeaveSession(socket, sessionId, callback);
       });
 
+      // Chat events
+      socket.on('message:send', (data, callback) => {
+        this.handleChatMessage(socket, data, callback);
+      });
+
+      socket.on('typing:start', (data, callback) => {
+        this.handleTypingIndicator(socket, data, true, callback);
+      });
+
+      socket.on('typing:stop', (data, callback) => {
+        this.handleTypingIndicator(socket, data, false, callback);
+      });
+
+      // Lobby events
+      socket.on('lobby:player-ready', (data, callback) => {
+        this.handlePlayerReady(socket, data, callback);
+      });
+
+      socket.on('lobby:player-unready', (data, callback) => {
+        this.handlePlayerReady(socket, data, callback, false);
+      });
+
       socket.on('disconnect', () => {
         this.handleDisconnect(socket);
       });
@@ -172,6 +194,88 @@ export class SocketManager {
   // Get IO instance for custom handlers
   getIO(): SocketIOServer {
     return this.io;
+  }
+
+  private handleChatMessage(socket: AuthenticatedSocket, data: any, callback?: Function) {
+    if (!socket.userId) {
+      if (callback) callback({ success: false, error: 'Unauthorized' });
+      return;
+    }
+
+    const sessionId = this.userSessions.get(socket.id);
+    if (!sessionId) {
+      if (callback) callback({ success: false, error: 'Not in session' });
+      return;
+    }
+
+    const { content, messageType = 'text' } = data;
+
+    // Broadcast message to session
+    this.io.to(`session:${sessionId}`).emit('message:received', {
+      session_id: sessionId,
+      user_id: socket.userId,
+      content,
+      message_type: messageType,
+      timestamp: new Date()
+    });
+
+    if (callback) {
+      callback({ success: true });
+    }
+
+    console.log(`💬 Message in session ${sessionId} from user ${socket.userId}`);
+  }
+
+  private handleTypingIndicator(socket: AuthenticatedSocket, data: any, isTyping: boolean, callback?: Function) {
+    if (!socket.userId) {
+      if (callback) callback({ success: false, error: 'Unauthorized' });
+      return;
+    }
+
+    const sessionId = this.userSessions.get(socket.id);
+    if (!sessionId) {
+      if (callback) callback({ success: false, error: 'Not in session' });
+      return;
+    }
+
+    // Broadcast typing indicator to session (but not to self)
+    socket.to(`session:${sessionId}`).emit(isTyping ? 'typing:started' : 'typing:stopped', {
+      session_id: sessionId,
+      user_id: socket.userId,
+      username: data.username,
+      timestamp: new Date()
+    });
+
+    if (callback) {
+      callback({ success: true });
+    }
+  }
+
+  private handlePlayerReady(socket: AuthenticatedSocket, data: any, callback?: Function, ready: boolean = true) {
+    if (!socket.userId) {
+      if (callback) callback({ success: false, error: 'Unauthorized' });
+      return;
+    }
+
+    const sessionId = this.userSessions.get(socket.id);
+    if (!sessionId) {
+      if (callback) callback({ success: false, error: 'Not in session' });
+      return;
+    }
+
+    // Broadcast player ready state
+    this.io.to(`session:${sessionId}`).emit('lobby:player-ready-updated', {
+      session_id: sessionId,
+      user_id: socket.userId,
+      ready,
+      timestamp: new Date()
+    });
+
+    if (callback) {
+      callback({ success: true });
+    }
+
+    console.log(`👤 Player ${socket.userId} ${ready ? 'ready' : 'not ready'} in session ${sessionId}`);
   }
 }
 

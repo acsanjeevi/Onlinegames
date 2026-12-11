@@ -4,6 +4,9 @@ import userRoutes from './users';
 import teamRoutes from './teams';
 import sessionRoutes from './sessions';
 import matchmakingRoutes from './matchmaking';
+import chatRoutes from './chat';
+import achievementRoutes from './achievements';
+import lobbyRoutes from './lobbies';
 
 const router = Router();
 
@@ -13,14 +16,13 @@ router.use('/users', userRoutes);
 router.use('/teams', teamRoutes);
 router.use('/sessions', sessionRoutes);
 router.use('/matchmaking', matchmakingRoutes);
+router.use('/chat', chatRoutes);
+router.use('/achievements', achievementRoutes);
+router.use('/lobbies', lobbyRoutes);
 
 // Placeholder routes for Phase 3+
 router.use('/leaderboard', (req, res) => {
   res.json({ message: 'Leaderboard routes - use /matchmaking/leaderboard instead' });
-});
-
-router.use('/chat', (req, res) => {
-  res.json({ message: 'Chat routes coming in Phase 3' });
 });
 
 export default router;

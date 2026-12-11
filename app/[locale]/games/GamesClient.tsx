@@ -69,7 +69,7 @@ export function GamesClient({ locale }: GamesClientProps) {
   const [selectedDifficulty, setSelectedDifficulty] = useState<"all" | "easy" | "medium" | "hard">("all");
 
   const filteredGames = games.filter((game) => {
-    const title = getMsg(`games.${game.id.replace(/-/g, "")}`) || game.id;
+    const title = (getMsg(`games.${game.id.replace(/-/g, "")}`) ?? game.id).toString();
     const matchesSearch = title.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesDifficulty = selectedDifficulty === "all" || game.difficulty === selectedDifficulty;
     return matchesSearch && matchesDifficulty;

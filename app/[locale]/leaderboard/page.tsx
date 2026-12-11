@@ -6,6 +6,7 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-export default function LeaderboardPage({ params }: { params: { locale: string } }) {
-  return <LeaderboardClient locale={params.locale} />;
+export default async function LeaderboardPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return <LeaderboardClient locale={locale} />;
 }

@@ -6,6 +6,7 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-export default function Home({ params }: { params: { locale: string } }) {
-  return <HomeClient locale={params.locale} />;
+export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return <HomeClient locale={locale} />;
 }

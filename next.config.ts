@@ -19,6 +19,17 @@ const nextConfig: NextConfig = {
   compress: true,
   generateEtags: true,
 
+  // Redirects for i18n root handling
+  async redirects() {
+    return [
+      {
+        source: '/',
+        destination: '/en',
+        permanent: false,
+      },
+    ];
+  },
+
   // Headers for performance
   async headers() {
     return [

@@ -10,13 +10,13 @@ export interface TokenPayload {
 export function generateAccessToken(userId: string): string {
   return jwt.sign({ userId }, config.jwt.secret, {
     expiresIn: config.jwt.expiry
-  });
+  } as any);
 }
 
 export function generateRefreshToken(userId: string): string {
   return jwt.sign({ userId }, config.jwt.refreshSecret, {
     expiresIn: config.jwt.refreshExpiry
-  });
+  } as any);
 }
 
 export function verifyAccessToken(token: string): TokenPayload {

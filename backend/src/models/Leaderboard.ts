@@ -4,7 +4,7 @@ import { User } from './User';
 @Entity('leaderboard')
 @Unique(['user_id', 'game_id'])
 @Index(['game_id', 'rank'])
-@Index(['score'], { order: { score: 'DESC' } })
+@Index('idx_leaderboard_score', ['score'])
 export class Leaderboard {
   @PrimaryGeneratedColumn('uuid')
   id!: string;

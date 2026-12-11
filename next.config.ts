@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  output: "export",  // Generate static HTML instead of server-side rendering
+  // output: "export",  // Disabled to allow dynamic routes for game play pages
   typescript: {
     ignoreBuildErrors: true,
   },

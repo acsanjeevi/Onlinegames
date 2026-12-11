@@ -1,13 +1,14 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { useParams } from 'next/navigation';
 import { Star, Trophy, Shield, Zap, Award, Settings } from 'lucide-react';
 import Navigation from '@/components/Navigation';
 
-export function ProfileClient() {
-  const params = useParams();
-  const locale = (params?.locale as string) || "en";
+interface ProfileClientProps {
+  locale: string;
+}
+
+export function ProfileClient({ locale }: ProfileClientProps) {
 
   const badges = [
     { id: 1, name: 'Speed Master', icon: Zap, earned: true },

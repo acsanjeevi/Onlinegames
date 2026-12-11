@@ -1,13 +1,14 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { useParams } from 'next/navigation';
 import Navigation from '@/components/Navigation';
 import { LeaderboardDashboard } from '@/components/LeaderboardDashboard';
 
-export function LeaderboardClient() {
-  const params = useParams();
-  const locale = (params?.locale as string) || "en";
+interface LeaderboardClientProps {
+  locale: string;
+}
+
+export function LeaderboardClient({ locale }: LeaderboardClientProps) {
 
   return (
     <>

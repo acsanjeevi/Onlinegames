@@ -6,6 +6,6 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-export default function Home() {
-  return <HomeClient />;
+export default function Home({ params }: { params: { locale: string } }) {
+  return <HomeClient locale={params.locale} />;
 }

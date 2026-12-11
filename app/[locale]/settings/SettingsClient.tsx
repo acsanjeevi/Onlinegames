@@ -2,13 +2,14 @@
 
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { useParams } from 'next/navigation';
 import { Moon, Sun, User, Bell, Shield } from 'lucide-react';
 import Navigation from '@/components/Navigation';
 
-export function SettingsClient() {
-  const params = useParams();
-  const locale = (params?.locale as string) || "en";
+interface SettingsClientProps {
+  locale: string;
+}
+
+export function SettingsClient({ locale }: SettingsClientProps) {
   const [mounted, setMounted] = useState(false);
   const [isDark, setIsDark] = useState(false);
   const [playerName, setPlayerName] = useState('');

@@ -6,6 +6,6 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-export default function GamesPage() {
-  return <GamesClient />;
+export default function GamesPage({ params }: { params: { locale: string } }) {
+  return <GamesClient locale={params.locale} />;
 }

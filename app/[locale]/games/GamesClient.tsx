@@ -1,8 +1,6 @@
 'use client';
 
-import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
-import { useParams } from "next/navigation";
 import {
   Brain,
   Lightbulb,
@@ -17,6 +15,7 @@ import {
 } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import GameCard from "@/components/GameCard";
+import { getMessage } from "@/lib/i18n";
 
 const games: Array<{
   id: string;
@@ -57,10 +56,13 @@ const item = {
   },
 };
 
-export function GamesClient() {
-  const t = useTranslations();
-  const params = useParams();
-  const locale = (params?.locale as string) || "en";
+interface GamesClientProps {
+  locale: string;
+}
+
+export function GamesClient({ locale }: GamesClientProps) {
+  const gameTitle = getMessage(locale, "games" as any);
+  const gameDesc = "Explore our collection of 12 addictive games";
 
   return (
     <>
@@ -74,7 +76,7 @@ export function GamesClient() {
               animate={{ opacity: 1, y: 0 }}
               className="text-5xl md:text-6xl font-bold mb-4"
             >
-              {t("common.games")}
+              {gameTitle}
             </motion.h1>
             <motion.p
               initial={{ opacity: 0, y: -10 }}
@@ -82,7 +84,7 @@ export function GamesClient() {
               transition={{ delay: 0.1 }}
               className="text-xl text-white/90"
             >
-              {t("games.description")}
+              {gameDesc}
             </motion.p>
           </div>
         </section>

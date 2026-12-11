@@ -3,7 +3,6 @@
 import { motion } from "framer-motion";
 import { Gift, Gamepad2, Trophy, Zap } from "lucide-react";
 import Navigation from "@/components/Navigation";
-import { useParams } from "next/navigation";
 import en from "@/messages/en.json";
 import ta from "@/messages/ta.json";
 import hi from "@/messages/hi.json";
@@ -46,9 +45,11 @@ function getMessage(locale: string, key: string): string {
   return value;
 }
 
-export function HomeClient() {
-  const params = useParams();
-  const locale = (params?.locale as string) || "en";
+interface HomeClientProps {
+  locale: string;
+}
+
+export function HomeClient({ locale }: HomeClientProps) {
 
   return (
     <>

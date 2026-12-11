@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import { ArrowLeft, Users, Zap } from 'lucide-react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import Navigation from '@/components/Navigation';
 import { getMessage } from '@/lib/i18n';
 import {
@@ -54,8 +55,13 @@ export function GameDetailClient({
   locale,
   gameId,
 }: GameDetailClientProps) {
+  const router = useRouter();
   const getMsg = (key: string) => getMessage(locale, key);
   const game = gameMetadata[gameId];
+
+  const handlePlayClick = () => {
+    router.push(`/${locale}/games/${gameId}/play`);
+  };
 
   if (!game) {
     return (
@@ -201,7 +207,9 @@ export function GameDetailClient({
                 <motion.button
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
+                  onClick={handlePlayClick}
                   className="bg-primary-600 hover:bg-primary-700 text-white px-10 py-4 rounded-lg font-bold text-lg transition-all flex items-center gap-2"
+                  data-testid={`play-button-${gameId}`}
                 >
                   <Zap className="w-5 h-5" />
                   {getMsg('common.play')}

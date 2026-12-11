@@ -11,19 +11,30 @@
   environment = { NODE_VERSION = "20", NODE_ENV = "production" }
 
 # Rewrite routes to HTML files for static export
+# Most specific rules first to ensure correct file matching
+
+# 4-level routes: /:locale/:path/:id/:route
 [[redirects]]
-  from = "/:locale"
-  to = "/:locale.html"
+  from = "/:locale/:path/:id/:route"
+  to = "/:locale/:path/:id/:route.html"
   status = 200
 
+# 3-level routes: /:locale/:path/:id (e.g., /en/games/chess)
+[[redirects]]
+  from = "/:locale/:path/:id"
+  to = "/:locale/:path/:id.html"
+  status = 200
+
+# 2-level routes: /:locale/:path (e.g., /en/games)
 [[redirects]]
   from = "/:locale/:path"
   to = "/:locale/:path.html"
   status = 200
 
+# 1-level routes: /:locale (e.g., /en)
 [[redirects]]
-  from = "/:locale/:path/:route"
-  to = "/:locale/:path/:route.html"
+  from = "/:locale"
+  to = "/:locale.html"
   status = 200
 
 # Fallback to 404.html for unmatched routes

@@ -5,6 +5,7 @@ import { ChatMessage } from './ChatMessage';
 @Entity('game_sessions')
 @Index(['status'])
 @Index(['created_at'])
+@Index(['game_mode'])
 export class GameSession {
   @PrimaryGeneratedColumn('uuid')
   id!: string;
@@ -12,17 +13,45 @@ export class GameSession {
   @Column()
   game_type!: string;
 
+  @Column()
+  game_mode!: 'solo' | 'coop' | '1v1' | 'team_battle' | 'free_for_all' | 'custom';
+
   @Column({ type: 'jsonb' })
   player_ids!: string[];
 
+  @Column({ type: 'jsonb', nullable: true })
+  team_assignments?: Record<string, string>; // player_id -> team_id mapping
+
   @Column({ default: 'active' })
-  status!: 'active' | 'completed' | 'cancelled' | 'paused';
+  status!: 'waiting' | 'active' | 'completed' | 'cancelled' | 'paused';
 
   @Column({ type: 'jsonb', nullable: true })
   scores?: Record<string, number>;
 
+  @Column({ type: 'jsonb', nullable: true })
+  results?: {
+    winner_id?: string;
+    winner_team?: string;
+    rankings?: Array<{ player_id: string; rank: number; score: number }>;
+  };
+
   @Column({ nullable: true })
   join_code?: string;
+
+  @Column({ type: 'boolean', default: false })
+  is_private!: boolean;
+
+  @Column({ type: 'integer', nullable: true })
+  max_players?: number;
+
+  @Column({ type: 'integer', nullable: true })
+  time_limit_seconds?: number;
+
+  @Column({ type: 'timestamp', nullable: true })
+  started_at?: Date;
+
+  @Column({ type: 'timestamp', nullable: true })
+  ended_at?: Date;
 
   @ForeignKey(() => User)
   @Column()

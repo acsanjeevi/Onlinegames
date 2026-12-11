@@ -1,6 +1,7 @@
 import { Router, Request, Response } from 'express';
 import { authService } from '../services/AuthService';
-import { authMiddleware, AuthenticatedRequest } from '../middleware/auth';
+import { teamService } from '../services/TeamService';
+import { authMiddleware, AuthenticatedRequest, authenticateToken } from '../middleware/auth';
 import { validateRequest } from '../middleware/validation';
 import { userSchemas, leaderboardSchemas } from '../utils/validators';
 import { asyncHandler } from '../middleware/errorHandler';
@@ -111,6 +112,36 @@ router.get(
           total,
           pages: Math.ceil(total / limit)
         }
+      }
+    });
+  })
+);
+
+/**
+ * @route GET /api/users/:id/teams
+ * @access Protected
+ * @description Get teams for a user
+ * @params { id: UUID }
+ * @query { limit, offset }
+ * @returns { teams, pagination }
+ */
+router.get(
+  '/:id/teams',
+  authenticateToken,
+  asyncHandler(async (req: Request, res: Response) => {
+    const { id } = req.params;
+    const limit = Math.min(parseInt(req.query.limit as string) || 50, 100);
+    const offset = parseInt(req.query.offset as string) || 0;
+
+    const result = await teamService.listUserTeams(id, limit, offset);
+
+    res.json({
+      success: true,
+      data: result.teams,
+      pagination: {
+        total: result.total,
+        limit: result.limit,
+        offset: result.offset
       }
     });
   })

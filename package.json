@@ -5,7 +5,11 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "test": "playwright test",
+    "test:debug": "playwright test --debug",
+    "test:ui": "playwright test --ui",
+    "test:headed": "playwright test --headed"
   },
   "dependencies": {
     "@types/node": "^20",
@@ -22,6 +26,7 @@
     "typescript": "^5"
   },
   "devDependencies": {
+    "@playwright/test": "^1.48.0",
     "@tailwindcss/typography": "^0.5.20",
     "@types/react": "^19",
     "@types/react-dom": "^19"
